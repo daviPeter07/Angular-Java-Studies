@@ -3,6 +3,7 @@ package io.github.dp.planeja.dominio.cartao;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import io.github.dp.planeja.common.exceptions.ValidationException;
 import io.github.dp.planeja.dominio.cartao.dto.CartaoDetalhes;
 import io.github.dp.planeja.dominio.cartao.dto.CartaoForm;
 import io.github.dp.planeja.dominio.cartao.mapper.CartaoMapper;
@@ -20,7 +21,11 @@ public class CartaoService {
 
   public CartaoDetalhes criar(CartaoForm form) {
 
-    validator.validar(form);
+    var result = validator.validar(form);
+
+    if (result.isInvalido()) {
+      throw new ValidationException(result.getCampoInvalidos());
+    }
     CartaoEntity entity = mapper.toEntity(form);
     // CartaoEntity entity = new CartaoEntity();
     // entity.setBandeira(form.bandeira());

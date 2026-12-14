@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import io.github.dp.planeja.dominio.cartao.dto.CartaoDetalhes;
 import io.github.dp.planeja.dominio.cartao.dto.CartaoForm;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("cartoes")
@@ -19,7 +20,8 @@ public class CartaoController {
   private CartaoService service;
 
   @PostMapping
-  public ResponseEntity<CartaoDetalhes> criar(@RequestBody CartaoForm novo) {
+  //@Valid - valida o formulario de acordo com as anotações do CartaoForm, se nao for valido, retorna 400
+  public ResponseEntity<CartaoDetalhes> criar(@RequestBody @Valid CartaoForm novo) {
     CartaoDetalhes detalhes = service.criar(novo);
     return ResponseEntity.status(HttpStatus.CREATED).body(detalhes); //201, criado com sucesso
   }
