@@ -18,7 +18,7 @@ public class Sandbox implements CommandLineRunner {
   public void salvarCartao() {
     CartaoEntity cartao = new CartaoEntity();
     cartao.setNome("Cartão de Teste");
-    cartao.setBandeira(BandeiraCartao.MAASTERCARD);
+    cartao.setBandeira(BandeiraCartao.MASTERCARD);
 
     //metodo save do jpa repository (interface do nosso repository), que salva no banco de dados
     cartaoRepository.save(cartao);
@@ -26,6 +26,6 @@ public class Sandbox implements CommandLineRunner {
    
   @Override
   public void run(String... args) throws Exception {
-    salvarCartao();
+    //salvarCartao();
   }
 }
