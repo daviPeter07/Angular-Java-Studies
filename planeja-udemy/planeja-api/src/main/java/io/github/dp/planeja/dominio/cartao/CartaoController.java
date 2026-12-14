@@ -1,8 +1,12 @@
 package io.github.dp.planeja.dominio.cartao;
 
+import java.util.UUID;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -24,5 +28,13 @@ public class CartaoController {
   public ResponseEntity<CartaoDetalhes> criar(@RequestBody @Valid CartaoForm novo) {
     CartaoDetalhes detalhes = service.criar(novo);
     return ResponseEntity.status(HttpStatus.CREATED).body(detalhes); //201, criado com sucesso
+  }
+
+  @GetMapping("{id}")
+  //se o parametro citado nao tiver o nome de id, o spring nao vai conseguir mapear o parametro da url para o metodo
+  //mas o pathvariable consegue mapear o parametro da url para o metodo, mesmo que o nome do parametro seja diferente com um @PathVariable("id") UUID id
+  public ResponseEntity<CartaoDetalhes> obterDetalhes(@PathVariable("id") UUID id) {
+    var result = service.obterDetalhes(id);
+    return ResponseEntity.ok(result); //200, ok
   }
 }
