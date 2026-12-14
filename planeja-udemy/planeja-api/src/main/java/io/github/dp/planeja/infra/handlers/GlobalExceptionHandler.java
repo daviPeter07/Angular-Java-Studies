@@ -9,6 +9,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import io.github.dp.planeja.common.exceptions.RegistroNaoEncontradoException;
 import io.github.dp.planeja.common.exceptions.ValidationException;
 import io.github.dp.planeja.common.validation.CampoInvalido;
 
@@ -45,4 +46,17 @@ public class GlobalExceptionHandler {
 
     return ResponseEntity.status(status).body(body);
   }
+
+  @ExceptionHandler(RegistroNaoEncontradoException.class)
+  public ResponseEntity<?> handleRegistroNaoEncontradoException(RegistroNaoEncontradoException e) {
+    return ResponseEntity
+        .status(HttpStatus.NOT_FOUND)
+        .body(
+            Map.of(
+                "timestamp", LocalDateTime.now(),
+                "status", HttpStatus.NOT_FOUND,
+                "error", e.getMessage(),
+                "message", e.getMessage()));
+  }
+
 }
