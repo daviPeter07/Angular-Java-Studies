@@ -25,7 +25,7 @@ public class CartaoService {
 
   public CartaoDetalhes criar(CartaoForm form) {
 
-    var result = validator.validar(form);
+    var result = validator.validar(form, null);
 
     if (result.isInvalido()) {
       throw new ValidationException(result.getCampoInvalidos());
@@ -62,7 +62,7 @@ public class CartaoService {
     // entidade gerenciada: qualquer alteracao feita nela dentro da transacao sera salva no commit
     var entity = repository.findById(id).orElseThrow(() -> new RegistroNaoEncontradoException());
 
-    var result = validator.validar(dadosAtualizacao);
+    var result = validator.validar(dadosAtualizacao, id);
 
     if (result.isInvalido()) {
       throw new ValidationException(result.getCampoInvalidos());
