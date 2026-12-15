@@ -1,0 +1,6 @@
+# Banco H2 local (gerado ao rodar a API)
+*.mv.db
+*.trace.db
+
+# Configurações de editor
+.vscode/
