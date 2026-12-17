@@ -3,6 +3,7 @@ import { FormControl, FormGroup, Validators, ReactiveFormsModule } from '@angula
 import { CartaoService } from '../cartao-service';
 import { DadosCartaoForm, DetalhesCartao } from '../dados-cartao';
 import { ValidationErrorResponse } from '../../common/validation/validation-error-model';
+import { CommonModule } from '@angular/common';
 
 interface CadastroCartaoForm {
   nome: FormControl<string>;
@@ -11,7 +12,7 @@ interface CadastroCartaoForm {
 
 @Component({
   selector: 'app-cadastro-cartao',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, CommonModule],
   templateUrl: './cadastro-cartao.html',
   styleUrl: './cadastro-cartao.scss',
 })
@@ -32,7 +33,19 @@ export class CadastroCartao implements OnInit {
     });
   }
 
+  isFormInvalid(): boolean {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return true;
+    } else {
+      return false;
+    }
+  }
+
   handleSubmit(): void {
+    if(this.isFormInvalid()) {
+      return;
+    }
     const dadosCartao = this.form.value as DadosCartaoForm;
     //retorna o objeto construido com os dados do form
     console.log(dadosCartao);
@@ -67,6 +80,6 @@ export class CadastroCartao implements OnInit {
       return;
     }
 
-    
+
   }
 }
