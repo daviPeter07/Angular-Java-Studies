@@ -2,6 +2,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { CartaoService } from '../cartao-service';
 import { DadosCartaoForm, DetalhesCartao } from '../dados-cartao';
+import { ValidationErrorResponse } from '../../common/validation/validation-error-model';
 
 interface CadastroCartaoForm {
   nome: FormControl<string>;
@@ -41,7 +42,31 @@ export class CadastroCartao implements OnInit {
       next: (response: DetalhesCartao) => {
         console.log('Cartão criado com sucesso:', response);
       },
-      error: (error) => console.error('Erro ao criar cartão:', error),
+      error: (error) => this.onApiError(error)
     });
+  }
+
+  private aplicarErrosValidacao(error: ValidationErrorResponse) {
+    //foreach para percorrer o array de campos invalidos retornados
+    error.camposInvalidos.forEach((ci) => {
+      //pega o controle do formulario pelo nome do campo retornado na resposta de erro
+      const control = this.form.get(ci.campo);
+      //quando ele pega os campos invalidos, ele seta o erro no controle do formulario
+      //usando o metodo setErrors(), que recebe um objeto com a chave do erro e o valor do erro. No caso, a chave é 'apiError' e o valor é a mensagem de erro retornada na resposta de erro.
+      if (control) {
+        control.setErrors({ apiError: ci.erro });
+        //marca o campo como digitado para que o erro seja exibido na tela
+        control.markAsTouched();
+      }
+    });
+  }
+
+  private onApiError(response: any): void {
+    if (response.status === 422) {
+      this.aplicarErrosValidacao(response.error);
+      return;
+    }
+
+    
   }
 }
