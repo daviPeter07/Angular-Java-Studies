@@ -19,7 +19,7 @@ public interface CartaoRepository extends JpaRepository<CartaoEntity, UUID> {
   @Query("""
       select c_
       from CartaoEntity c_
-      where ( :id is null or c.id != :id )
+      where ( :id is null or c_.id != :id )
           and c_.nome = :nome
       """)
   List<CartaoEntity> findByNomeAndNotId(@Param("nome") String nome, @Param("id") UUID id);
