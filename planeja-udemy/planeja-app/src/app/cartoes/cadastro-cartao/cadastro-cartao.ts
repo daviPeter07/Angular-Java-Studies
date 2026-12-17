@@ -1,5 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import { CartaoService } from '../cartao-service';
+import { DadosCartaoForm, DetalhesCartao } from '../dados-cartao';
 
 interface CadastroCartaoForm {
   nome: FormControl<string>;
@@ -15,13 +17,14 @@ interface CadastroCartaoForm {
 export class CadastroCartao implements OnInit {
   //ponto de exclamacao indica que a propriedade será inicializada posteriormente, evitando o erro de compilação "Property has no initializer and is not definitely assigned in the constructor."
   form!: FormGroup<CadastroCartaoForm>;
+  service = inject(CartaoService);
 
   //metodo que instancia o formulario e define os campos do formulario com suas respectivas validações usando o FormControl e o FormGroup do Angular
   //formgroup é um grupo de controles de formulário, que pode conter outros grupos de controles ou controles individuais. Cada controle é representado por um FormControl, que é uma instância de uma classe que representa um campo de entrada no formulário.
   ngOnInit(): void {
     this.form = new FormGroup<CadastroCartaoForm>({
-      //parametros do formControl, primeiro o estado inicial do campo, segundo um objeto com as propriedades nonNullable e validators. 
-      // NonNullable indica que o valor do campo não pode ser nulo, 
+      //parametros do formControl, primeiro o estado inicial do campo, segundo um objeto com as propriedades nonNullable e validators.
+      // NonNullable indica que o valor do campo não pode ser nulo,
       // e validators é um array de funções de validação que serão aplicadas ao campo.
       nome: new FormControl('', { nonNullable: true, validators: Validators.required }),
       bandeira: new FormControl('', { nonNullable: true, validators: Validators.required }),
@@ -29,7 +32,16 @@ export class CadastroCartao implements OnInit {
   }
 
   handleSubmit(): void {
+    const dadosCartao = this.form.value as DadosCartaoForm;
     //retorna o objeto construido com os dados do form
-    console.log(this.form.value);
+    console.log(dadosCartao);
+    //subscribe é um metodo que permite que você se inscreva em um Observable e receba notificações quando novos valores são emitidos. Ele aceita um objeto com três propriedades: next, error e complete, que são funções de callback que serão chamadas quando o Observable emitir um novo valor, ocorrer um erro ou completar a emissão de valores, respectivamente.
+    this.service.criar(dadosCartao).subscribe({
+      //mesma tipagem do retorno da func de criar
+      next: (response: DetalhesCartao) => {
+        console.log('Cartão criado com sucesso:', response);
+      },
+      error: (error) => console.error('Erro ao criar cartão:', error),
+    });
   }
 }
