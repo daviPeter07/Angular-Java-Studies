@@ -3,6 +3,8 @@ package io.github.dp.planeja.dominio.cartao;
 import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -12,6 +14,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import io.github.dp.planeja.dominio.cartao.dto.CartaoDetalhes;
@@ -45,5 +48,14 @@ public class CartaoController {
   public ResponseEntity<Void> atualizar(@PathVariable("id") UUID id, @RequestBody CartaoForm dadosAtualizacao) {
     service.atualizar(id, dadosAtualizacao);
     return ResponseEntity.noContent().build(); //204, sem conteudo
+  }
+
+  @GetMapping
+  public Page<CartaoDetalhes> listar(
+      @RequestParam(value = "page", defaultValue = "0") int page,
+      @RequestParam(value = "size", defaultValue = "10") int size
+  ) {
+    var pageRequest = PageRequest.of(page, size);
+    return service.listar(pageRequest);
   }
 }

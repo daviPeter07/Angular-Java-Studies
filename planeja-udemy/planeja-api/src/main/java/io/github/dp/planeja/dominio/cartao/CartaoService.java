@@ -3,6 +3,8 @@ package io.github.dp.planeja.dominio.cartao;
 import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -70,5 +72,9 @@ public class CartaoService {
 
     // apenas altera os campos do objeto em memoria; o UPDATE no banco acontece no fim do metodo (commit)
     mapper.update(entity, dadosAtualizacao);
+  }
+
+  public Page<CartaoDetalhes> listar(PageRequest pageRequest) {
+    return repository.findAll(pageRequest).map(mapper::toDetalhes);
   }
 }
