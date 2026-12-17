@@ -3,12 +3,20 @@ import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';
 import { provideHttpClient } from '@angular/common/http';
+import { provideToastr } from 'ngx-toastr';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     //configura o provider do httpClient para que seja possível injetar o HttpClient nos serviços
-    provideHttpClient()
+    provideHttpClient(),
+    provideToastr({
+      //config de posicao do toast
+      positionClass: "toast-top-right",
+      timeOut: 3000,
+      progressBar: true,
+      closeButton: true,
+    })
   ]
 };

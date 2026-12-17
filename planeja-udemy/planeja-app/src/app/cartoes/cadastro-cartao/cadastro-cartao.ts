@@ -4,6 +4,7 @@ import { CartaoService } from '../cartao-service';
 import { DadosCartaoForm, DetalhesCartao } from '../dados-cartao';
 import { ValidationErrorResponse } from '../../common/validation/validation-error-model';
 import { CommonModule } from '@angular/common';
+import { ToastrService } from 'ngx-toastr';
 
 interface CadastroCartaoForm {
   nome: FormControl<string>;
@@ -20,6 +21,7 @@ export class CadastroCartao implements OnInit {
   //ponto de exclamacao indica que a propriedade será inicializada posteriormente, evitando o erro de compilação "Property has no initializer and is not definitely assigned in the constructor."
   form!: FormGroup<CadastroCartaoForm>;
   service = inject(CartaoService);
+  toast = inject(ToastrService);
 
   //metodo que instancia o formulario e define os campos do formulario com suas respectivas validações usando o FormControl e o FormGroup do Angular
   //formgroup é um grupo de controles de formulário, que pode conter outros grupos de controles ou controles individuais. Cada controle é representado por um FormControl, que é uma instância de uma classe que representa um campo de entrada no formulário.
@@ -53,7 +55,8 @@ export class CadastroCartao implements OnInit {
     this.service.criar(dadosCartao).subscribe({
       //mesma tipagem do retorno da func de criar
       next: (response: DetalhesCartao) => {
-        console.log('Cartão criado com sucesso:', response);
+        this.toast.success('Cartão criado/atualizado com sucesso!');
+        console.log('Cartão criado/atualizado com sucesso:', response);
       },
       error: (error) => this.onApiError(error)
     });
@@ -77,9 +80,10 @@ export class CadastroCartao implements OnInit {
   private onApiError(response: any): void {
     if (response.status === 422) {
       this.aplicarErrosValidacao(response.error);
+      this.toast.error('Existem campos inválidos no formulário. Por favor, verifique e corrija-os.');
       return;
     }
-
-
+    this.toast.error('Ocorreu um erro ao processar a solicitação. Por favor, tente novamente mais tarde.');
+    console.error(response.error);
   }
 }
