@@ -5,6 +5,8 @@ import { DadosCartaoForm, DetalhesCartao } from '../dados-cartao';
 import { ValidationErrorResponse } from '../../common/validation/validation-error-model';
 import { CommonModule } from '@angular/common';
 import { ToastrService } from 'ngx-toastr';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { Observable } from 'rxjs';
 
 interface CadastroCartaoForm {
   nome: FormControl<string>;
@@ -13,7 +15,7 @@ interface CadastroCartaoForm {
 
 @Component({
   selector: 'app-cadastro-cartao',
-  imports: [ReactiveFormsModule, CommonModule],
+  imports: [ReactiveFormsModule, CommonModule, RouterLink],
   templateUrl: './cadastro-cartao.html',
   styleUrl: './cadastro-cartao.scss',
 })
@@ -22,6 +24,8 @@ export class CadastroCartao implements OnInit {
   form!: FormGroup<CadastroCartaoForm>;
   service = inject(CartaoService);
   toast = inject(ToastrService);
+  rotaAtiva = inject(ActivatedRoute);
+  idCartaoEdicao?: string;
 
   //metodo que instancia o formulario e define os campos do formulario com suas respectivas validações usando o FormControl e o FormGroup do Angular
   //formgroup é um grupo de controles de formulário, que pode conter outros grupos de controles ou controles individuais. Cada controle é representado por um FormControl, que é uma instância de uma classe que representa um campo de entrada no formulário.
@@ -32,6 +36,28 @@ export class CadastroCartao implements OnInit {
       // e validators é um array de funções de validação que serão aplicadas ao campo.
       nome: new FormControl('', { nonNullable: true, validators: Validators.required }),
       bandeira: new FormControl('', { nonNullable: true, validators: Validators.required }),
+    });
+
+    this.carregarDadosEdicao();
+  }
+
+  carregarDadosEdicao() {
+    this.idCartaoEdicao = this.rotaAtiva.snapshot.queryParamMap.get('id') || '';
+
+    if (!this.idCartaoEdicao) {
+      return;
+    }
+
+    this.service.obterPorId(this.idCartaoEdicao).subscribe({
+      next: (cartao) => {
+        this.form.patchValue({
+          nome: cartao.nome,
+          bandeira: cartao.bandeira,
+        });
+      },
+      error: () => {
+        this.toast.error('Erro ao carregar dados do cartão para edição.');
+      },
     });
   }
 
@@ -45,20 +71,26 @@ export class CadastroCartao implements OnInit {
   }
 
   handleSubmit(): void {
-    if(this.isFormInvalid()) {
+    if (this.isFormInvalid()) {
       return;
     }
     const dadosCartao = this.form.value as DadosCartaoForm;
+
+    const requisicao: Observable<DetalhesCartao | void> = this.idCartaoEdicao
+      ? this.service.atualizar(this.idCartaoEdicao, dadosCartao)
+      : this.service.criar(dadosCartao);
+
     //retorna o objeto construido com os dados do form
     console.log(dadosCartao);
     //subscribe é um metodo que permite que você se inscreva em um Observable e receba notificações quando novos valores são emitidos. Ele aceita um objeto com três propriedades: next, error e complete, que são funções de callback que serão chamadas quando o Observable emitir um novo valor, ocorrer um erro ou completar a emissão de valores, respectivamente.
-    this.service.criar(dadosCartao).subscribe({
+    requisicao.subscribe({
       //mesma tipagem do retorno da func de criar
-      next: (response: DetalhesCartao) => {
+      next: () => {
         this.toast.success('Cartão criado/atualizado com sucesso!');
-        console.log('Cartão criado/atualizado com sucesso:', response);
+        this.form.reset();
+        this.idCartaoEdicao = null
       },
-      error: (error) => this.onApiError(error)
+      error: (error) => this.onApiError(error),
     });
   }
 
@@ -80,10 +112,14 @@ export class CadastroCartao implements OnInit {
   private onApiError(response: any): void {
     if (response.status === 422) {
       this.aplicarErrosValidacao(response.error);
-      this.toast.error('Existem campos inválidos no formulário. Por favor, verifique e corrija-os.');
+      this.toast.error(
+        'Existem campos inválidos no formulário. Por favor, verifique e corrija-os.',
+      );
       return;
     }
-    this.toast.error('Ocorreu um erro ao processar a solicitação. Por favor, tente novamente mais tarde.');
+    this.toast.error(
+      'Ocorreu um erro ao processar a solicitação. Por favor, tente novamente mais tarde.',
+    );
     console.error(response.error);
   }
 }
