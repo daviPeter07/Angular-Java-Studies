@@ -25,7 +25,7 @@ export class CadastroCartao implements OnInit {
   service = inject(CartaoService);
   toast = inject(ToastrService);
   rotaAtiva = inject(ActivatedRoute);
-  idCartaoEdicao?: string;
+  idCartaoEdicao?: string | null;
 
   //metodo que instancia o formulario e define os campos do formulario com suas respectivas validações usando o FormControl e o FormGroup do Angular
   //formgroup é um grupo de controles de formulário, que pode conter outros grupos de controles ou controles individuais. Cada controle é representado por um FormControl, que é uma instância de uma classe que representa um campo de entrada no formulário.
