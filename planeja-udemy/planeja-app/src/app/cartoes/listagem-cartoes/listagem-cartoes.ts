@@ -12,17 +12,16 @@ import { CommonModule } from '@angular/common';
   styleUrl: './listagem-cartoes.scss',
 })
 export class ListagemCartoes implements OnInit {
-  
   service = inject(CartaoService);
   //$ indica que a variavel é um Observable, ou seja, uma stream de dados que pode emitir valores ao longo do tempo.
   paginaAtual = 0;
-  tamanhoPagina = 10;
+  tamanhoPagina = 3;
   listagem$!: Observable<PageResult<DetalhesCartao>>;
 
   ngOnInit(): void {
     this.listarCartoes();
   }
-  
+
   listarCartoes() {
     this.listagem$ = this.service.listar(this.paginaAtual, this.tamanhoPagina);
   }
@@ -31,4 +30,34 @@ export class ListagemCartoes implements OnInit {
     this.paginaAtual = pagina;
     this.listarCartoes();
   }
+
+  navegarProximo(listagem: PageResult<DetalhesCartao>) {
+    if (!listagem.last) {
+      this.navegar(listagem.number + 1);
+    }
+  }
+
+  navegarAnterior(listagem: PageResult<DetalhesCartao>) {
+    if (!listagem.first) {
+      this.navegar(listagem.number - 1);
+    }
+  }
+
+  paginas(totalPages: number): number[] {
+    return Array.from({ length: totalPages }, (valor, index) => index);
+  }
+
+  registroInicial(listagem: PageResult<DetalhesCartao>) {
+    if(listagem.totalElements === 0) {
+      return 0;
+    }
+    return (listagem.number * listagem.size) + 1;
+  }
+
+  registroFinal(listagem: PageResult<DetalhesCartao>) {
+    if(listagem.totalElements === 0) {
+      return 0;
+    }
+    return Math.min((listagem.number + 1) * listagem.size, listagem.totalElements);
+  } 
 }
