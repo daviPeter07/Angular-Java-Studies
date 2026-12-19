@@ -77,4 +77,11 @@ public class CartaoService {
   public Page<CartaoDetalhes> listar(PageRequest pageRequest) {
     return repository.findAll(pageRequest).map(mapper::toDetalhes);
   }
+
+  @Transactional
+  public void mudarStatus(UUID id) {
+    //RegistroNaoEncontradoException e lancada se nao encontrar o cartao com o id informado, o new é chamado para criar a excecao
+    var cartao = repository.findById(id).orElseThrow(RegistroNaoEncontradoException::new);
+    cartao.setAtivo(!cartao.getAtivo()); //inverte o valor do ativo
+  }
 }
