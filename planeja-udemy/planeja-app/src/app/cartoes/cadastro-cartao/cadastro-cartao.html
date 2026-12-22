@@ -1,15 +1,8 @@
-<header class="header">
-  <h1>Cadastro de cartões</h1>
-
-  <div class="user-area">
-    <span class="user-name">Olá, Usuário</span>
-    <i class="fa-solid fa-circle-user"></i>
-  </div>
-</header>
+<app-header titulo="Cadastro de Cartões"></app-header>
 
 <main class="content">
   <div class="card">
-    <h2>{{ idCartaoEdicao ? "Edição de cartão" : "Novo cartão" }}</h2>
+    <h2>{{ idCartaoEdicao ? 'Edição de cartão' : 'Novo cartão' }}</h2>
 
     <!--adiciona propriedade form-->
     <form [formGroup]="form" (ngSubmit)="handleSubmit()" class="form">
@@ -22,16 +15,14 @@
           name="nome"
           placeholder="Ex: Meu cartão"
         />
-        @if(form.controls.nome.hasError("required") && form.controls.nome.touched) {
-          <span class="form-hint form-hint-error">
-            o nome do cartão é obrigatório
-          </span>
+        @if (form.controls.nome.hasError('required') && form.controls.nome.touched) {
+          <span class="form-hint form-hint-error"> o nome do cartão é obrigatório </span>
         }
 
-        @if(form.controls.nome.hasError("apiError")) {
+        @if (form.controls.nome.hasError('apiError')) {
           <span class="form-hint form-hint-error">
             <!--acessa o controle do nome, ou acessando propriedade opcional de error e pega de forma opcional os erros da chave apiError-->
-            {{ form.get("nome")?.errors?.["apiError"] }}
+            {{ form.get('nome')?.errors?.['apiError'] }}
           </span>
         }
       </div>
@@ -47,23 +38,25 @@
           <option value="AMERICAN_EXPRESS">American Express</option>
         </select>
 
-        @if(form.controls.bandeira.hasError("required") && form.controls.bandeira.touched) {
-          <span class="form-hint form-hint-error">
-            o nome da bandeira é obrigatório
-          </span>
+        @if (form.controls.bandeira.hasError('required') && form.controls.bandeira.touched) {
+          <span class="form-hint form-hint-error"> o nome da bandeira é obrigatório </span>
         }
 
-        @if(form.controls.nome.hasError("apiError")) {
+        @if (form.controls.nome.hasError('apiError')) {
           <span class="form-hint form-hint-error">
             <!--acessa o controle do nome, ou acessando propriedade opcional de error e pega de forma opcional os erros da chave apiError-->
-            {{ form.get("bandeira")?.errors?.["apiError"] }}
+            {{ form.get('bandeira')?.errors?.['apiError'] }}
           </span>
         }
       </div>
 
       <div class="form-actions">
-        <button type="submit" class="btn-primary">{{ idCartaoEdicao ? "Atualizar" : "Criar" }}</button>
-        <button type="button" class="btn-secondary" [routerLink]="['/paginas/listagem-cartoes']">Cancelar</button>
+        <button type="submit" class="btn-primary">
+          {{ idCartaoEdicao ? 'Atualizar' : 'Criar' }}
+        </button>
+        <button type="button" class="btn-secondary" [routerLink]="['/paginas/listagem-cartoes']">
+          Cancelar
+        </button>
       </div>
     </form>
   </div>

@@ -1,16 +1,9 @@
-<header class="header">
-  <h1>Meus Cartões</h1>
-
-  <div class="user-area">
-    <span class="user-name">Olá, Usuário</span>
-    <i class="fa-solid fa-circle-user"></i>
-  </div>
-</header>
+<app-header titulo="Meus Cartões"></app-header>
 
 <main class="content">
   <div class="card-full">
     <button class="btn-secondary" type="button" [routerLink]="['/paginas/cadastro-cartoes']">
-     <i class="fa-solid fa-plus"></i> Cadastrar novo
+      <i class="fa-solid fa-plus"></i> Cadastrar novo
     </button>
     <div class="table-card">
       <!--pipe async, quando o resultado tiver pronto (somente quando tiver pronto), renderiza na variavel listagem-->
@@ -33,8 +26,11 @@
                 <td>{{ cartao.nome }}</td>
                 <td>{{ cartao.bandeira }}</td>
                 <td>
-                  <span class="badge badge-warning" [ngClass]="cartao.ativo ? 'badge-sucess' : 'badge-warning'">
-                     {{ cartao.ativo ? "Ativo" : "Inativo" }} 
+                  <span
+                    class="badge badge-warning"
+                    [ngClass]="cartao.ativo ? 'badge-sucess' : 'badge-warning'"
+                  >
+                    {{ cartao.ativo ? 'Ativo' : 'Inativo' }}
                   </span>
                 </td>
                 <td class="text-center">
@@ -42,15 +38,13 @@
                     <i class="fa-solid fa-pen"></i>
                   </button>
 
-                  <button 
-                  class="icon-btn danger"
-                  [ngClass]="cartao.ativo ? 'danger' : 'sucess'"
-                  [attr.title]="cartao.ativo ? 'Desativar' : 'Ativar'" 
-                  (click)="mudarStatus(cartao.id)">
-                    <i 
-                    class="fa-solid"
-                    [ngClass]="cartao.ativo ? 'fa-ban' : 'fa-check'"
-                    ></i>
+                  <button
+                    class="icon-btn danger"
+                    [ngClass]="cartao.ativo ? 'danger' : 'sucess'"
+                    [attr.title]="cartao.ativo ? 'Desativar' : 'Ativar'"
+                    (click)="mudarStatus(cartao.id)"
+                  >
+                    <i class="fa-solid" [ngClass]="cartao.ativo ? 'fa-ban' : 'fa-check'"></i>
                   </button>
                 </td>
               </tr>
