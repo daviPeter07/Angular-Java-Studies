@@ -1,5 +1,4 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { CartaoService } from '../cartao-service';
 import { Observable } from 'rxjs';
 import { PageResult } from '../../common/pagination/page-result';
 import { DetalhesCartao } from '../dados-cartao';
@@ -7,6 +6,7 @@ import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { Header } from '../../common/components/header/header';
+import { CartaoService } from '../cartao-service';
 
 @Component({
   selector: 'app-listagem-cartoes',

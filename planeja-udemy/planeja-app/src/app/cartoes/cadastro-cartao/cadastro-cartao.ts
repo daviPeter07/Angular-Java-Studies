@@ -89,7 +89,7 @@ export class CadastroCartao implements OnInit {
       next: () => {
         this.toast.success('Cartão criado/atualizado com sucesso!');
         this.form.reset();
-        this.idCartaoEdicao = null
+        this.idCartaoEdicao = null;
       },
       error: (error) => this.onApiError(error),
     });

@@ -1,0 +1,84 @@
+<app-header titulo="Minhas Categorias"></app-header>
+
+<main class="content">
+  <div class="card-full">
+    <button class="btn-secondary" type="button" [routerLink]="['/paginas/cadastro-categorias']">
+      <i class="fa-solid fa-plus"></i> Cadastrar novo
+    </button>
+    <div class="table-card">
+      <!--pipe async, quando o resultado tiver pronto (somente quando tiver pronto), renderiza na variavel listagem-->
+      @if (listagem$ | async; as listagem) {
+        <table class="datatable">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Status</th>
+              <th class="text-center">Ações</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <!--listagem é a resposta da api e dentro tem o objeto content-->
+            <!--categoria.id chave de cada categoria-->
+            @for (categoria of listagem.content; track categoria.id) {
+              <tr>
+                <td>{{ categoria.nome }}</td>
+                <td>
+                  <span
+                    class="badge badge-warning"
+                    [ngClass]="categoria.ativo ? 'badge-sucess' : 'badge-warning'"
+                  >
+                    {{ categoria.ativo ? 'Ativo' : 'Inativo' }}
+                  </span>
+                </td>
+                <td class="text-center">
+                  <button
+                    class="icon-btn danger"
+                    [ngClass]="categoria.ativo ? 'danger' : 'sucess'"
+                    [attr.title]="categoria.ativo ? 'Desativar' : 'Ativar'"
+                    (click)="mudarStatus(categoria.id)"
+                  >
+                    <i class="fa-solid" [ngClass]="categoria.ativo ? 'fa-ban' : 'fa-check'"></i>
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+
+        <!--Paginacao-->
+        <div class="table-footer">
+          <span>Mostrando {{ registroInicial(listagem) }} - {{ registroFinal(listagem) }} de </span>
+
+          <div class="pagination">
+            <button
+              class="page-btn"
+              [class.disabled]="listagem.first"
+              (click)="navegarAnterior(listagem)"
+            >
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            @for (pagina of paginas(listagem.totalPages); track pagina) {
+              <button
+                class="page-btn active"
+                [class.active]="pagina === listagem.number"
+                (click)="navegar(pagina)"
+              >
+                {{ pagina + 1 }}
+              </button>
+            }
+
+            <button
+              class="page-btn"
+              [class.disabled]="listagem.last"
+              (click)="navegarProximo(listagem)"
+            >
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</main>
